@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embergrid — Ashes of the Vale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="sigil" aria-hidden="true">◆</div>
+      <div>
+        <h1>EMBERGRID</h1>
+        <p>Ashes of the Vale · turn-based tactics</p>
+      </div>
+    </div>
+    <div id="campaign" aria-label="Campaign progress"></div>
+    <div class="top-actions">
+      <button id="btn-sound" type="button">Sound: on</button>
+      <button id="btn-help" type="button">How to play (H)</button>
+      <button id="btn-restart" type="button">Restart battle</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <div id="objective-bar">
+        <strong id="battle-name">Battle 1 — The Vale Bridge</strong>
+        <span id="objective">Defeat every enemy. Keep your party standing.</span>
+        <span id="round-label">Round 1</span>
+      </div>
+      <canvas id="board" width="768" height="576" aria-label="Tactics grid"></canvas>
+      <div id="board-legend">
+        <span><i class="sw move"></i>Move range</span>
+        <span><i class="sw attack"></i>Attack range</span>
+        <span><i class="sw forest"></i>Forest +2 DEF</span>
+        <span><i class="sw hill"></i>Hill +1 range*</span>
+        <span><i class="sw ruins"></i>Ruins +3 DEF</span>
+        <span><i class="sw river"></i>River blocks</span>
+      </div>
+      <div id="overlay" hidden></div>
+    </section>
+
+    <aside id="panel">
+      <section class="card" id="turn-card">
+        <h2>Turn order <span>up next · fastest first each round</span></h2>
+        <div id="turn-order"></div>
+      </section>
+
+      <section class="card" id="unit-card"></section>
+
+      <section class="card" id="forecast-card">
+        <h2>Forecast</h2>
+        <div id="forecast">Hover an enemy in range to preview damage, hit chance and counterattack.</div>
+      </section>
+
+      <section class="card" id="actions-card">
+        <h2>Actions</h2>
+        <div id="actions">
+          <button id="act-attack" type="button">⚔ Attack <kbd>A</kbd></button>
+          <button id="act-ability" type="button">✦ Ability <kbd>Q</kbd></button>
+          <button id="act-wait" type="button">◷ Wait <kbd>Space</kbd></button>
+          <button id="act-cancel" type="button">↩ Undo move <kbd>Esc</kbd></button>
+        </div>
+        <p id="hint">Click a blue tile to move. Then attack, use an ability, or wait.</p>
+      </section>
+
+      <section class="card" id="log-card">
+        <h2>Battle log</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="keys">
+    Mouse: select · move · target &nbsp;|&nbsp; Arrows/WASD: cursor &nbsp; Enter: confirm &nbsp; Tab: next hero &nbsp; A: attack &nbsp; Q: ability &nbsp; Space: wait &nbsp; Esc: undo &nbsp; H: help
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
